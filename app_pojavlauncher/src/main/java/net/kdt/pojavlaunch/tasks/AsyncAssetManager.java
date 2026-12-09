@@ -104,6 +104,7 @@ public class AsyncAssetManager {
                 unpackComponent(ctx, "arc_dns_injector", true);
                 unpackComponent(ctx, "MioLibPatcher", true);
                 unpackComponent(ctx, "forge_installer", true);
+                unpackComponent(ctx, "authentic_runtime", false);
             } catch (IOException e) {
                 Log.e("AsyncAssetManager", "Failed to unpack components !",e );
             }

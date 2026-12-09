@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="authentic_category">Alpha &amp; Beta</string>
+    <string name="authentic_legacy_title">Authentic launch</string>
+    <string name="authentic_legacy_summary">Start Alpha 1.x and Beta straight on the version\'s own title screen, with console-style controller support. Turn off to use the classic applet launch.</string>
+    <string name="authentic_style_title">Controller look</string>
+    <string-array name="authentic_style_entries">
+        <item>Vanilla (pointer only, looks like PC)</item>
+        <item>Subtle button prompts</item>
+        <item>Xbox 360 Edition prompts</item>
+    </string-array>
+    <string-array name="authentic_style_values" translatable="false">
+        <item>vanilla</item>
+        <item>subtle</item>
+        <item>xbox360</item>
+    </string-array>
+</resources>

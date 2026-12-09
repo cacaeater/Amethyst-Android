@@ -455,13 +455,20 @@ public final class Tools {
 
         // Pre-process specific files
         disableSplash(gamedir);
-        String[] launchArgs = getMinecraftClientArgs(minecraftAccount, versionInfo, gamedir);
+        // Alpha 1.x / Beta: boot straight to the version's own title screen (see AuthenticLaunch)
+        boolean authentic = AuthenticLaunch.isEligible(versionInfo, versionId);
+        if (authentic) Log.i("AuthenticLaunch", "Authentic launch for " + versionId);
+        String[] launchArgs = authentic
+                ? AuthenticLaunch.gameArgs(minecraftAccount, versionInfo, versionId, gamedir)
+                : getMinecraftClientArgs(minecraftAccount, versionInfo, gamedir);
 
         // Select the appropriate openGL version
         OldVersionsUtils.selectOpenGlVersion(versionInfo);
 
 
-        String launchClasspath = generateLaunchClasspath(versionInfo, versionId);
+        String launchClasspath = authentic
+                ? AuthenticLaunch.classpath(versionInfo)
+                : generateLaunchClasspath(versionInfo, versionId);
 
         List<String> javaArgList = new ArrayList<>();
 
@@ -539,7 +546,8 @@ public final class Tools {
         }
         // We use a janky lwjgl setup. We don't want more people complaining it crashes.
         if (hasSodiumMod) javaArgList.add("-Dsodium.checks.issue2561=false");
-        javaArgList.add(versionInfo.mainClass);
+        if (authentic) AuthenticLaunch.addJvmArgs(javaArgList, versionId);
+        javaArgList.add(authentic ? AuthenticLaunch.MAIN_CLASS : versionInfo.mainClass);
         javaArgList.addAll(Arrays.asList(launchArgs));
         // ctx.appendlnToLog("full args: "+javaArgList.toString());
         String args = LauncherPreferences.PREF_CUSTOM_JAVA_ARGS;

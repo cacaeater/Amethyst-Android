@@ -1,0 +1,28 @@
+plugins {
+    id 'java-library'
+}
+
+// Runs inside the game's JVM on the phone (Java 8 for Alpha/Beta), next to the launcher's LWJGL 3.3.3.
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+def lwjglDir = "../app_pojavlauncher/src/main/assets/components/lwjgl3/3.3.3"
+
+dependencies {
+    // provided at runtime by the launcher's LWJGL component; never bundled into this jar
+    compileOnly files("$lwjglDir/lwjgl.jar", "$lwjglDir/lwjgl-3.3.3-merged-modules.jar", "$lwjglDir/lwjgl-openal.jar")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    // destination and version file are set for every component by the root build.gradle
+    archiveFileName = "authentic_runtime.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    outputs.file(new File(project(":app_pojavlauncher").projectDir, "src/main/assets/components/authentic_runtime/version"))
+}
