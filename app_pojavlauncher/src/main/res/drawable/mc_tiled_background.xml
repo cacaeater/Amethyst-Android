@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original procedurally generated pixel stone, tiled crisp (no filtering) -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/mc_stone_tile"
+    android:tileMode="repeat"
+    android:filter="false"
+    android:antialias="false"
+    android:dither="false" />

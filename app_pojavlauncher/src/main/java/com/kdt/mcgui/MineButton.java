@@ -23,6 +23,11 @@ public class MineButton extends androidx.appcompat.widget.AppCompatButton {
 		setTypeface(ResourcesCompat.getFont(getContext(), R.font.noto_sans_bold));
 		setBackground(ResourcesCompat.getDrawable(getResources(), R.drawable.mine_button_background, null));
 		setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimensionPixelSize(R.dimen._13ssp));
+		// hard pixel drop shadow, like old game buttons
+		float d = getResources().getDisplayMetrics().density;
+		setTextColor(Color.WHITE);
+		setShadowLayer(0.01f, 2 * d, 2 * d, 0xFF2A2A2A);
+		setLetterSpacing(0.1f);
 	}
 
 }

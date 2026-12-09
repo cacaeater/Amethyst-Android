@@ -1,4 +1,4 @@
-# Authentic Launcher
+# Minecraft For Android (Authentic Launcher)
 
 Authentic Launcher is an Android Minecraft launcher built on [Amethyst](https://github.com/AngelAuraMC/Amethyst-Android), the successor to PojavLauncher. Its goal is the unaltered experience of each version: **Alpha 1.x and Beta start straight on the version's own title screen**, and are played with a controller that feels like it was always part of the game.
 

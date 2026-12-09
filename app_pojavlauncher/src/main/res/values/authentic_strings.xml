@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="mc_header_title" translatable="false">Minecraft For Android</string>
     <string name="authentic_category">Alpha &amp; Beta</string>
     <string name="authentic_legacy_title">Authentic launch</string>
     <string name="authentic_legacy_summary">Start Alpha 1.x and Beta straight on the version\'s own title screen, with console-style controller support. Turn off to use the classic applet launch.</string>
