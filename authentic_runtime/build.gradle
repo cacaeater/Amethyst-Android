@@ -26,3 +26,9 @@ jar {
     reproducibleFileOrder = true
     outputs.file(new File(project(":app_pojavlauncher").projectDir, "src/main/assets/components/authentic_runtime/version"))
 }
+
+// The merged LWJGL jar is rewritten by the GLFW module during the build; compile only after
+// it is finished, otherwise javac can read a half-written jar.
+tasks.named('compileJava') {
+    dependsOn ':jre_lwjgl3glfw:lwjgl-3.3.3:jar'
+}
