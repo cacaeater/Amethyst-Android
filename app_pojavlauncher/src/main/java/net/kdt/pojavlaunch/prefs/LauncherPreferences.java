@@ -31,6 +31,7 @@ public class LauncherPreferences {
 	public static boolean PREF_IGNORE_NOTCH = false;
     public static boolean PREF_AUTHENTIC_LEGACY = true;
     public static String PREF_AUTHENTIC_CONTROLLER_STYLE = "vanilla";
+    public static boolean PREF_AUTHENTIC_PANORAMA = true;
 	public static int PREF_NOTCH_SIZE = 0;
 	public static float PREF_BUTTONSIZE = 100f;
 	public static float PREF_MOUSESCALE = 1f;
@@ -89,6 +90,7 @@ public class LauncherPreferences {
         PREF_IGNORE_NOTCH = DEFAULT_PREF.getBoolean("ignoreNotch", false);
         PREF_AUTHENTIC_LEGACY = DEFAULT_PREF.getBoolean("authenticLegacy", true);
         PREF_AUTHENTIC_CONTROLLER_STYLE = DEFAULT_PREF.getString("authenticControllerStyle", "vanilla");
+        PREF_AUTHENTIC_PANORAMA = DEFAULT_PREF.getBoolean("authenticPanorama", true);
 		PREF_LONGPRESS_TRIGGER = DEFAULT_PREF.getInt("timeLongPressTrigger", 300);
         PREF_FORCE_ENGLISH = DEFAULT_PREF.getBoolean("force_english", false);
         PREF_CHECK_LIBRARY_SHA = DEFAULT_PREF.getBoolean("checkLibraries",true);

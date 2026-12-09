@@ -82,5 +82,6 @@ public final class AuthenticLaunch {
     public static void addJvmArgs(List<String> javaArgs, String versionId) {
         javaArgs.add("-Dbeta.clientJar=" + Tools.getClientClasspath(versionId));
         javaArgs.add("-Dauthentic.controllerStyle=" + LauncherPreferences.PREF_AUTHENTIC_CONTROLLER_STYLE);
+        javaArgs.add("-Dauthentic.panorama=" + LauncherPreferences.PREF_AUTHENTIC_PANORAMA);
     }
 }

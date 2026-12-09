@@ -58,6 +58,9 @@ public final class AuthenticMain {
         LegacyResources.install(assets == null ? null : new File(assets), args.get("assetIndex"), new File(gameDir, "resources"));
 
         GameLoader loader = new GameLoader(new URL[] { remapped.toURI().toURL() }, AuthenticMain.class.getClassLoader());
+        loader.titleClass = Panorama.titleClass(version);
+        loader.version = version;
+        Panorama.prepare(version, gameDir, assets == null ? null : new File(assets));
         Thread.currentThread().setContextClassLoader(loader);
         Class<?> mcClass = loader.loadClass("net.minecraft.client.Minecraft");
 
@@ -199,7 +202,40 @@ public final class AuthenticMain {
     /** Child loader for the remapped game, able to define the generated subclass next to it. */
     static final class GameLoader extends URLClassLoader {
         static { registerAsParallelCapable(); }
+        /** Optional title-screen class whose background call goes to {@link Panorama}. */
+        volatile String titleClass;
+        volatile String version;
+
         GameLoader(URL[] urls, ClassLoader parent) { super(urls, parent); }
+
         Class<?> define(String name, byte[] bytes) { return defineClass(name, bytes, 0, bytes.length); }
+
+        @Override
+        protected Class<?> findClass(String name) throws ClassNotFoundException {
+            if (name.equals(titleClass)) {
+                try {
+                    URL u = findResource(name.replace('.', '/') + ".class");
+                    if (u != null) {
+                        byte[] original;
+                        java.io.InputStream in = u.openStream();
+                        try {
+                            java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                            byte[] buf = new byte[8192];
+                            int n;
+                            while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+                            original = b.toByteArray();
+                        } finally {
+                            in.close();
+                        }
+                        byte[] patched = Panorama.patchTitleScreen(original, version);
+                        BetaLog.info("title screen background routed to the panorama");
+                        return defineClass(name, patched, 0, patched.length);
+                    }
+                } catch (Throwable t) {
+                    BetaLog.error("title panorama patch skipped; the title screen stays original", t);
+                }
+            }
+            return super.findClass(name);
+        }
     }
 }

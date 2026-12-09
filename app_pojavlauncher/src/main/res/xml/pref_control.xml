@@ -19,6 +19,12 @@
             android:key="authenticLegacy"
             android:summary="@string/authentic_legacy_summary"
             android:title="@string/authentic_legacy_title" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:dependency="authenticLegacy"
+            android:key="authenticPanorama"
+            android:summary="@string/authentic_panorama_summary"
+            android:title="@string/authentic_panorama_title" />
         <androidx.preference.ListPreference
             android:defaultValue="vanilla"
             android:dependency="authenticLegacy"

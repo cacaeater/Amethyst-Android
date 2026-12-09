@@ -4,6 +4,8 @@
     <string name="authentic_category">Alpha &amp; Beta</string>
     <string name="authentic_legacy_title">Authentic launch</string>
     <string name="authentic_legacy_summary">Start Alpha 1.x and Beta straight on the version\'s own title screen, with console-style controller support. Turn off to use the classic applet launch.</string>
+    <string name="authentic_panorama_title">Moving world behind the menu</string>
+    <string name="authentic_panorama_summary">Show Mojang\'s Beta 1.8 panorama behind the Beta 1.7.3 title screen. Off shows 1.7.3\'s original dirt background. The images come from the b1.8.1 game file, downloaded from Mojang once if needed.</string>
     <string name="authentic_style_title">Controller look</string>
     <string-array name="authentic_style_entries">
         <item>Vanilla (pointer only, looks like PC)</item>
